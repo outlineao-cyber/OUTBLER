@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Outbler Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8501A;
+    --orange-light: #F26A30;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #FFFFFF;
+    --gray: #888;
+    --light-gray: #F5F5F5;
+  }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 60px;
+    gap: 40px;
+  }
+  .nav-logo {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-right: 20px;
+  }
+  nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.6) 100%),
+      url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero-tagline {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 13px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--white); color: var(--black); }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 90px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 62px;
+    line-height: 1.05;
+    font-weight: 900;
+  }
+  .about-title em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .about-text p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #444;
+    margin-bottom: 16px;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--orange);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+  }
+  .stat-item {
+    padding: 48px 40px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--dark);
+    padding: 90px 60px;
+  }
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .services-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--orange);
+    margin-bottom: 40px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .services-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .btn-saiba {
+    background: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: fit-content;
+    transition: background 0.2s;
+  }
+  .btn-saiba:hover { background: rgba(255,255,255,0.1); }
+  .btn-portfolio {
+    background: var(--orange);
+    border: none;
+    color: var(--white);
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+  .services-list { }
+  .service-item {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 0;
+  }
+  .service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .service-header span {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .service-header .toggle {
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .service-sub {
+    margin-top: 14px;
+    padding-left: 16px;
+  }
+  .service-sub li {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    margin-bottom: 6px;
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+  }
+  .service-sub li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 1px;
+    background: var(--orange);
+  }
+  .services-note {
+    margin-top: 40px;
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  /* ── CASES ── */
+  .cases {
+    padding: 90px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .cases-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 50px;
+  }
+  .cases-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .cases-title span { display: block; font-style: italic; }
+  .cases-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.75;
+  }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .case-card {
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 30px;
+    position: relative;
+  }
+  .case-quote {
+    font-size: 36px;
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .case-text {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+  .case-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .case-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .case-author-name {
+    font-weight: 700;
+    font-size: 13px;
+    display: block;
+  }
+  .case-author-role {
+    font-size: 11px;
+    color: var(--gray);
+  }
+  .btn-case {
+    background: transparent;
+    border: 1px solid var(--black);
+    color: var(--black);
+    padding: 9px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    width: 100%;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-case:hover { background: var(--black); color: var(--white); }
+  .cases-nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 30px;
+  }
+  .cases-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .cases-nav-btn.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--orange);
+    padding: 90px 60px;
+  }
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .faq-title em { font-style: italic; }
+  .faq-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .faq-item:hover { background: rgba(255,255,255,0.22); }
+  .faq-item span {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .faq-icon {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .faq-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  .btn-faq-more {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+    padding: 12px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-faq-more:hover { background: var(--white); color: var(--orange); }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 100px 60px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 30px;
+  }
+  .cta-title em { font-style: italic; color: var(--orange); }
+  .cta-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-cta {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-cta:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 60px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .footer-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 14px;
+  }
+  .footer-socials a {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .footer-socials a:hover { border-color: var(--orange); color: var(--orange); }
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  @media (max-width: 900px) {
+    .about, .cases-header { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .about-title { font-size: 42px; }
+    .cta-title { font-size: 36px; }
+    nav { flex-wrap: wrap; padding: 20px 24px; }
+    .about, .services, .cases, .cta, .faq, footer { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">outbler company</span>
+  <a href="#">Empresa</a>
+  <a href="#">Serviços</a>
+  <a href="#">Projectos</a>
+  <a href="#">Conteúdo</a>
+  <a href="#">Ajuda</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tagline">Criamos estratégias que transformam marcas em referências</div>
+  <div class="hero-buttons">
+    <a href="#" class="btn-primary">Solicitar Orçamento</a>
+    <a href="#" class="btn-outline">Ver Portfólio</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="about">
+    <div>
+      <h2 class="about-title">Cada <em>Linha,</em><br>Uma <em>História</em></h2>
+    </div>
+    <div class="about-text">
+      <p>A Outbler é uma empresa inovadora, dedicada a oferecer soluções completas e integradas nas áreas de comunicação e imagem, com foco em resultados concretos e sustentáveis para nossos clientes. Nosso propósito é transformar ideias em estratégias eficazes, fortalecendo marcas e ampliando sua presença no mercado.</p>
+      <p>Com uma equipa multidisciplinar, actuamos desde a gestão estratégica da comunicação até à produção criativa, identidade visual, gestão de redes sociais, assessoria de imprensa, produção audiovisual e consultoria de imagem corporativa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-item">
+    <span class="stat-number">+4</span>
+    <span class="stat-label">Anos de Experiência</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">+200</span>
+    <span class="stat-label">Projectos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">+50</span>
+    <span class="stat-label">Marcas Atendidas</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">95%</span>
+    <span class="stat-label">De Satisfação dos Clientes</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-inner">
+    <h2 class="services-title">Serviços</h2>
+    <div class="services-grid">
+      <div class="services-left">
+        <button class="btn-saiba">saiba mais</button>
+        <button class="btn-portfolio">Ver Portfólio ›</button>
+      </div>
+      <div class="services-list">
+        <div class="service-item">
+          <div class="service-header">
+            <span>1. Comunicação Institucional</span>
+            <span class="toggle">−</span>
+          </div>
+          <ul class="service-sub">
+            <li>1B. Assessoria de Imprensa</li>
+            <li>1B.1. Redacção e Envio de Comunicados de Imprensa</li>
+            <li>1B.2. Relacionamento com Veículos de Comunicação</li>
+            <li>1B.3. Clipping de Imprensa</li>
+          </ul>
+        </div>
+        <div class="service-item">
+          <div class="service-header">
+            <span>2. Branding e Identidade Visual</span>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-header">
+            <span>3. Comunicação Digital e Social</span>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-header">
+            <span>4. Produção Audiovisual e Design</span>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+        <p class="services-note">A Outbler conta com 17 anos de actuações distintas desde a sua inception de serviços altamente eficazes e orientados para o resultado. Confiou que nos tem com clientes como todos os tempos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section>
+  <div class="cases">
+    <div class="cases-header">
+      <div>
+        <h2 class="cases-title">Clientes<br><span>Casos de Sucesso</span></h2>
+      </div>
+      <p class="cases-desc">Os nossos clientes são a nossa maior recompensa. A sua satisfação é a prova viva do trabalho que adoramos fazer.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-quote">"</div>
+        <p class="case-text">Trabalhar com a Outbler foi um divisor de águas para a nossa marca. A equipa conseguiu entender exactamente o que precisávamos e transformar a nossa ideia numa identidade visual forte, moderna e coerente.</p>
+        <div class="case-author">
+          <div class="case-avatar">PC</div>
+          <div>
+            <span class="case-author-name">Paulo Campos</span>
+            <span class="case-author-role">CEO, Empresa</span>
+          </div>
+        </div>
+        <button class="btn-case">Ver Projecto Completo</button>
+      </div>
+      <div class="case-card">
+        <div class="case-quote">"</div>
+        <p class="case-text">Trabalhar com a Outbler foi um divisor de águas para a nossa marca. A equipa conseguiu entender exactamente o que precisávamos e transformar a nossa ideia numa identidade visual forte, moderna e coerente.</p>
+        <div class="case-author">
+          <div class="case-avatar">PC</div>
+          <div>
+            <span class="case-author-name">Paulo Campos</span>
+            <span class="case-author-role">CEO, Empresa</span>
+          </div>
+        </div>
+        <button class="btn-case">Ver Projecto Completo</button>
+      </div>
+      <div class="case-card">
+        <div class="case-quote">"</div>
+        <p class="case-text">Trabalhar com a Outbler foi um divisor de águas para a nossa marca. A equipa conseguiu entender exactamente o que precisávamos e transformar a nossa ideia numa identidade visual forte, moderna e coerente.</p>
+        <div class="case-author">
+          <div class="case-avatar">PC</div>
+          <div>
+            <span class="case-author-name">Paulo Campos</span>
+            <span class="case-author-role">CEO, Empresa</span>
+          </div>
+        </div>
+        <button class="btn-case">Ver Projecto Completo</button>
+      </div>
+    </div>
+    <div class="cases-nav">
+      <button class="cases-nav-btn active">‹</button>
+      <button class="cases-nav-btn">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <h2 class="faq-title">Perguntas <em>Frequentes</em></h2>
+    <div class="faq-item">
+      <span>Por quem serei atendido?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-item">
+      <span>Se eu tiver um problema com a empresa, quem me atende?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-item">
+      <span>A Outbler cobra multa no cancelamento do contrato?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-item">
+      <span>Como funciona a colaboração de Outbler no dia-a-dia?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-item">
+      <span>A Outbler é uma agência de Marketing?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-item">
+      <span>Em quanto tempo tenho resultados com a Outbler?</span>
+      <span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-more">
+      <button class="btn-faq-more">Mais questões ›</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta">
+    <h2 class="cta-title">Pronto para <em>tirar</em> a sua<br><em>marca</em> do comum?</h2>
+    <p class="cta-desc">Na Outbler, cada linha tem um propósito: contar a história da sua marca de forma única, impactante e estratégica. Transformamos ideias em identidade, crescemos em resultados e visão em reconhecimento. Seja para criar, renovar ou elevar a sua marca, estamos prontos para começar. O próximo passo é seu.</p>
+    <p class="cta-desc" style="margin-top:-16px; font-style:italic;">Entre em contacto connosco agora e receba uma proposta personalizada.</p>
+    <button class="btn-cta">Contacte-nos AGORA!</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">outbler company</span>
+      <p class="footer-desc">A Outbler é uma empresa inovadora de comunicação e imagem corporativa, dedicada a transformar marcas em referências.</p>
+      <div class="footer-socials">
+        <a href="#">ig</a>
+        <a href="#">fb</a>
+        <a href="#">in</a>
+        <a href="#">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Links Rápidos</p>
+      <a href="#">Empresa</a>
+      <a href="#">Serviços</a>
+      <a href="#">Projectos</a>
+      <a href="#">Conteúdo</a>
+      <a href="#">Ajuda</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Contactos</p>
+      <a href="#">+244 XXX XXX XXX</a>
+      <a href="#">outbler@email.com</a>
+      <a href="#">Luanda, Angola</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Outbler Company. Todos os direitos reservados.</span>
+    <span>Política de Privacidade</span>
+  </div>
+</footer>
+
+</body>
+</html>
